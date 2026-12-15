@@ -1,0 +1,34 @@
+name: 毎日の巡回
+
+on:
+  schedule:
+    # 毎日 朝7:17（日本時間）に実行。GitHub側の混雑で少し遅れることがあります
+    - cron: "17 22 * * *"
+  # GitHubの画面から手動でも動かせるようにする
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: X から新しい投稿を集める
+        env:
+          X_BEARER_TOKEN: ${{ secrets.X_BEARER_TOKEN }}
+        run: python scripts/fetch.py
+
+      - name: 結果を保存する
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/posts.json data/state.json
+          git diff --cached --quiet || git commit -m "巡回結果を更新"
+          git push

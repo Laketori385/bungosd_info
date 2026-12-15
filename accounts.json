@@ -1,0 +1,26 @@
+{
+  "keywords": ["文スト", "文豪ストレイドッグス", "#bungosd", "#文スト"],
+  "dedicated": [
+    {"id": "bunst_goods", "name": "文スト グッズ情報まとめ", "group": "まとめ"},
+    {"id": "bungosd_anime", "name": "アニメ公式", "group": "作品公式"},
+    {"id": "bunst_gakuen", "name": "學スト公式", "group": "作品公式"},
+    {"id": "bungosd_art_ex", "name": "ART & DESIGN EXHIBITION", "group": "イベント"},
+    {"id": "bungosd_ykhm", "name": "ヨコハマ降誕祭2026", "group": "イベント"},
+    {"id": "bungo_shayokan", "name": "斜陽館コラボ", "group": "イベント"}
+  ],
+  "keyword_filtered": [
+    {"id": "YA_henshubu", "name": "ヤングエース編集部", "group": "作品公式"},
+    {"id": "kadokawastore", "name": "カドスト", "group": "グッズ"},
+    {"id": "chugaionline", "name": "中外鉱業コンテンツ部", "group": "グッズ"},
+    {"id": "AMNIBUS", "name": "AMNIBUS", "group": "グッズ"},
+    {"id": "movic_jp", "name": "ムービック", "group": "グッズ"},
+    {"id": "GKMarketinginfo", "name": "GK Marketing", "group": "グッズ"},
+    {"id": "animateinfo", "name": "アニメイト", "group": "ショップ"},
+    {"id": "ani_yokohama", "name": "アニメイト横浜ビブレ", "group": "ショップ"},
+    {"id": "bn_crossstore_y", "name": "ナンジャタウン（クロスストア横浜？）", "group": "コラボ"},
+    {"id": "tobuzoo_info", "name": "東武動物公園", "group": "コラボ"},
+    {"id": "gokurakuyu_spa", "name": "極楽湯/RAKU SPA", "group": "コラボ"},
+    {"id": "SP_collabo", "name": "スイパラ", "group": "コラボ"},
+    {"id": "kanabun_PR", "name": "神奈川近代文学館", "group": "コラボ"}
+  ]
+}

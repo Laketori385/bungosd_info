@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>文スト公式情報まとめ</title>
+<style>
+  :root {
+    --bg: #f6f5f2; --card: #fff; --text: #22201c; --sub: #77716a;
+    --line: #e4e0d8; --accent: #3a5a8c; --accent-soft: #e6ecf5; --new: #c0392b;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #17161a; --card: #222127; --text: #ece9e4; --sub: #9a958e;
+      --line: #34323a; --accent: #8fb0e3; --accent-soft: #2a3346; --new: #ff7b6b;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif;
+    line-height: 1.6;
+  }
+  header { padding: 24px 16px 8px; max-width: 640px; margin: 0 auto; }
+  h1 { font-size: 1.35rem; margin: 0 0 4px; letter-spacing: .02em; }
+  .meta { font-size: .8rem; color: var(--sub); }
+  .note { font-size: .75rem; color: var(--sub); margin-top: 6px; }
+  nav {
+    position: sticky; top: 0; z-index: 5; background: var(--bg);
+    border-bottom: 1px solid var(--line);
+  }
+  .chips {
+    display: flex; gap: 8px; overflow-x: auto; padding: 10px 16px;
+    max-width: 640px; margin: 0 auto; scrollbar-width: none;
+  }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip {
+    flex: none; border: 1px solid var(--line); background: var(--card); color: var(--text);
+    border-radius: 999px; padding: 6px 14px; font-size: .85rem; cursor: pointer;
+  }
+  .chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+  main { max-width: 640px; margin: 0 auto; padding: 8px 12px 48px; }
+  h2 {
+    font-size: .9rem; color: var(--sub); margin: 22px 4px 8px; font-weight: 600;
+  }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+    padding: 12px 12px 4px; margin-bottom: 12px;
+  }
+  .card-head { display: flex; align-items: center; gap: 8px; font-size: .8rem; color: var(--sub); }
+  .tag { background: var(--accent-soft); color: var(--accent); border-radius: 6px; padding: 1px 8px; font-weight: 600; }
+  .new { color: var(--new); font-weight: 700; }
+  .card-head a { margin-left: auto; color: var(--accent); text-decoration: none; }
+  .embed { min-height: 60px; }
+  .embed blockquote { margin: 8px 0; color: var(--sub); font-size: .85rem; }
+  .more {
+    display: block; width: 100%; padding: 12px; margin-top: 8px; border-radius: 12px;
+    border: 1px solid var(--line); background: var(--card); color: var(--text); font-size: .9rem; cursor: pointer;
+  }
+  .empty { text-align: center; color: var(--sub); padding: 48px 0; }
+</style>
+</head>
+<body>
+<header>
+  <h1>文スト公式情報まとめ</h1>
+  <div class="meta" id="updated">読み込み中…</div>
+  <div class="note">個人用の非公式ページです。投稿の内容はXの元投稿を表示しています。</div>
+</header>
+<nav><div class="chips" id="chips"></div></nav>
+<main>
+  <div id="list"></div>
+  <button class="more" id="more" hidden>もっと見る</button>
+</main>
+
+<script>
+const PAGE = 15;
+let all = [], filter = "すべて", shown = 0;
+
+const fmtDate = iso => new Date(iso).toLocaleDateString("ja-JP", {
+  timeZone: "Asia/Tokyo", month: "long", day: "numeric", weekday: "short"
+});
+const fmtTime = iso => new Date(iso).toLocaleTimeString("ja-JP", {
+  timeZone: "Asia/Tokyo", hour: "2-digit", minute: "2-digit"
+});
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+
+function current() {
+  return filter === "すべて" ? all : all.filter(p => p.group === filter);
+}
+
+function render(reset) {
+  const list = document.getElementById("list");
+  if (reset) { list.innerHTML = ""; shown = 0; }
+  const posts = current();
+  if (!posts.length) {
+    list.innerHTML = '<div class="empty">まだ投稿がありません</div>';
+    document.getElementById("more").hidden = true;
+    return;
+  }
+  const slice = posts.slice(shown, shown + PAGE);
+  let lastDay = shown ? fmtDate(posts[shown - 1].created_at) : null;
+  const dayAgo = Date.now() - 24 * 3600 * 1000;
+  const frag = document.createElement("div");
+  for (const p of slice) {
+    const day = fmtDate(p.created_at);
+    if (day !== lastDay) {
+      const h = document.createElement("h2");
+      h.textContent = day;
+      frag.appendChild(h);
+      lastDay = day;
+    }
+    const url = `https://x.com/${encodeURIComponent(p.user)}/status/${encodeURIComponent(p.id)}`;
+    const isNew = new Date(p.created_at).getTime() > dayAgo;
+    const card = document.createElement("div");
+    card.className = "card";
+    card.innerHTML = `
+      <div class="card-head">
+        <span class="tag">${esc(p.group)}</span>
+        <span>${esc(p.name)}・${fmtTime(p.created_at)}</span>
+        ${isNew ? '<span class="new">NEW</span>' : ""}
+        <a href="${url}" target="_blank" rel="noopener">Xで開く</a>
+      </div>
+      <div class="embed">
+        <blockquote class="twitter-tweet" data-lang="ja" data-dnt="true" data-conversation="none">
+          <a href="${url}">投稿を読み込み中…</a>
+        </blockquote>
+      </div>`;
+    frag.appendChild(card);
+  }
+  list.appendChild(frag);
+  shown += slice.length;
+  document.getElementById("more").hidden = shown >= posts.length;
+  if (window.twttr && twttr.widgets) twttr.widgets.load(list);
+}
+
+function buildChips() {
+  const groups = ["すべて", ...new Set(all.map(p => p.group))];
+  const box = document.getElementById("chips");
+  box.innerHTML = "";
+  for (const g of groups) {
+    const b = document.createElement("button");
+    b.className = "chip";
+    b.textContent = g;
+    b.setAttribute("aria-pressed", g === filter);
+    b.onclick = () => {
+      filter = g;
+      box.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c.textContent === g));
+      render(true);
+    };
+    box.appendChild(b);
+  }
+}
+
+document.getElementById("more").onclick = () => render(false);
+
+fetch("posts.json?" + Date.now())
+  .then(r => r.json())
+  .then(data => {
+    all = data.posts || [];
+    document.getElementById("updated").textContent = data.updated_at
+      ? "最終更新：" + new Date(data.updated_at).toLocaleString("ja-JP", { timeZone: "Asia/Tokyo" })
+      : "まだ一度も巡回していません";
+    buildChips();
+    render(true);
+  })
+  .catch(() => {
+    document.getElementById("updated").textContent = "データを読み込めませんでした";
+  });
+</script>
+<script async src="https://platform.twitter.com/widgets.js" charset="utf-8"
+  onload="twttr.widgets.load(document.getElementById('list'))"></script>
+</body>
+</html>
