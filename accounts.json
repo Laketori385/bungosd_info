@@ -3,7 +3,6 @@
   "dedicated": [
     {"id": "bunst_goods", "name": "文スト グッズ情報まとめ", "group": "まとめ"},
     {"id": "bungosd_anime", "name": "アニメ公式", "group": "作品公式"},
-    {"id": "bunst_gakuen", "name": "學スト公式", "group": "作品公式"},
     {"id": "bungosd_art_ex", "name": "ART & DESIGN EXHIBITION", "group": "イベント"},
     {"id": "bungosd_ykhm", "name": "ヨコハマ降誕祭2026", "group": "イベント"},
     {"id": "bungo_shayokan", "name": "斜陽館コラボ", "group": "イベント"}
@@ -14,6 +13,8 @@
     {"id": "chugaionline", "name": "中外鉱業コンテンツ部", "group": "グッズ"},
     {"id": "AMNIBUS", "name": "AMNIBUS", "group": "グッズ"},
     {"id": "movic_jp", "name": "ムービック", "group": "グッズ"},
+    {"id": "marimo_craft", "name": "マリモクラフト", "group": "グッズ"},
+    {"id": "marimocraft_eve", "name": "マリモクラフト イベント", "group": "グッズ"},
     {"id": "GKMarketinginfo", "name": "GK Marketing", "group": "グッズ"},
     {"id": "animateinfo", "name": "アニメイト", "group": "ショップ"},
     {"id": "ani_yokohama", "name": "アニメイト横浜ビブレ", "group": "ショップ"},
