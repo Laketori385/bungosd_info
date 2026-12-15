@@ -59,6 +59,18 @@
     border: 1px solid var(--line); background: var(--card); color: var(--text); font-size: .9rem; cursor: pointer;
   }
   .empty { text-align: center; color: var(--sub); padding: 48px 0; }
+  details.disc {
+    max-width: 640px; margin: 8px auto 0; padding: 0 16px;
+  }
+  details.disc > div {
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 4px 14px 10px;
+  }
+  details.disc summary { font-size: .85rem; color: var(--accent); cursor: pointer; padding: 6px 0; }
+  .acct { padding: 10px 0; border-bottom: 1px solid var(--line); font-size: .85rem; }
+  .acct:last-child { border-bottom: none; }
+  .acct a { color: var(--accent); font-weight: 600; text-decoration: none; }
+  .acct p { margin: 2px 0 0; color: var(--sub); font-size: .78rem; }
+  .disc h3 { font-size: .8rem; margin: 10px 0 0; color: var(--sub); }
 </style>
 </head>
 <body>
@@ -67,6 +79,10 @@
   <div class="meta" id="updated">読み込み中…</div>
   <div class="note">個人用の非公式ページです。投稿の内容はXの元投稿を表示しています。</div>
 </header>
+<details class="disc" id="disc" hidden>
+  <summary id="disc-title">新しく見つかったアカウント</summary>
+  <div id="disc-body"></div>
+</details>
 <nav><div class="chips" id="chips"></div></nav>
 <main>
   <div id="list"></div>
@@ -153,6 +169,34 @@ function buildChips() {
 }
 
 document.getElementById("more").onclick = () => render(false);
+
+function acctHtml(e, note) {
+  const url = `https://x.com/${encodeURIComponent(e.id)}`;
+  return `<div class="acct"><a href="${url}" target="_blank" rel="noopener">${esc(e.name)} @${esc(e.id)}</a>
+    <p>${esc(note)}・フォロワー ${Number(e.followers).toLocaleString("ja-JP")}・#bungosd の投稿 ${Number(e.posts_with_tag)}件</p>
+    ${e.description ? `<p>${esc(e.description)}</p>` : ""}</div>`;
+}
+
+fetch("candidates.json?" + Date.now())
+  .then(r => r.ok ? r.json() : null)
+  .then(d => {
+    if (!d || (!d.added.length && !d.candidates.length)) return;
+    const body = document.getElementById("disc-body");
+    let html = "";
+    if (d.added.length) {
+      html += "<h3>自動で巡回リストに追加したアカウント</h3>";
+      html += d.added.map(e => acctHtml(e, `${e.added_on} 追加（認証済みの企業・団体）`)).join("");
+    }
+    if (d.candidates.length) {
+      html += "<h3>公式かもしれない候補（追加するか確認してください）</h3>";
+      html += d.candidates.map(e => acctHtml(e, "候補")).join("");
+    }
+    body.innerHTML = html;
+    document.getElementById("disc-title").textContent =
+      `新しく見つかったアカウント（追加 ${d.added.length}・候補 ${d.candidates.length}）`;
+    document.getElementById("disc").hidden = false;
+  })
+  .catch(() => {});
 
 fetch("posts.json?" + Date.now())
   .then(r => r.json())

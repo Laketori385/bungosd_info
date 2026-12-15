@@ -1,5 +1,6 @@
 {
-  "keywords": ["文スト", "文豪ストレイドッグス", "#bungosd", "#文スト"],
+  "keywords": ["#bungosd"],
+  "ignored": [],
   "dedicated": [
     {"id": "bunst_goods", "name": "文スト グッズ情報まとめ", "group": "まとめ"},
     {"id": "bungosd_anime", "name": "アニメ公式", "group": "作品公式"},

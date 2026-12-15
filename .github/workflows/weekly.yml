@@ -1,0 +1,38 @@
+name: 週1回の新アカウントチェック
+
+on:
+  schedule:
+    # 毎週日曜 朝6:43（日本時間）。毎日の巡回より前に動かして、追加分をその日から反映する
+    - cron: "43 21 * * 6"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bungosd-update
+  cancel-in-progress: false
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: "#bungosd を使っている新しいアカウントを探す"
+        env:
+          X_BEARER_TOKEN: ${{ secrets.X_BEARER_TOKEN }}
+        run: python scripts/discover.py
+
+      - name: 結果を保存する
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add accounts.json docs/candidates.json data/state.json
+          git diff --cached --quiet || git commit -m "新アカウントチェックの結果を更新"
+          git pull --rebase
+          git push
