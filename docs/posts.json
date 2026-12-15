@@ -1,4 +1,299 @@
 {
- "updated_at": null,
- "posts": []
+ "updated_at": "2026-12-15T03:03:10Z",
+ "posts": [
+  {
+   "id": "2132672012459905282",
+   "user": "bungosd_anime",
+   "created_at": "2026-12-15T03:00:05.000Z",
+   "name": "アニメ公式",
+   "group": "作品公式"
+  },
+  {
+   "id": "2132672011780435988",
+   "user": "bungosd_anime",
+   "created_at": "2026-12-15T03:00:05.000Z",
+   "name": "アニメ公式",
+   "group": "作品公式"
+  },
+  {
+   "id": "2132672010354651151",
+   "user": "bungosd_anime",
+   "created_at": "2026-12-15T03:00:05.000Z",
+   "name": "アニメ公式",
+   "group": "作品公式"
+  },
+  {
+   "id": "2132672009897497051",
+   "user": "bungosd_anime",
+   "created_at": "2026-12-15T03:00:04.000Z",
+   "name": "アニメ公式",
+   "group": "作品公式"
+  },
+  {
+   "id": "2132659020108583150",
+   "user": "kadokawastore",
+   "created_at": "2026-12-15T02:08:27.000Z",
+   "name": "カドスト",
+   "group": "グッズ"
+  },
+  {
+   "id": "2132658948503380197",
+   "user": "kadokawastore",
+   "created_at": "2026-12-15T02:08:10.000Z",
+   "name": "カドスト",
+   "group": "グッズ"
+  },
+  {
+   "id": "2132658884578009404",
+   "user": "kadokawastore",
+   "created_at": "2026-12-15T02:07:55.000Z",
+   "name": "カドスト",
+   "group": "グッズ"
+  },
+  {
+   "id": "2132658812951908565",
+   "user": "kadokawastore",
+   "created_at": "2026-12-15T02:07:38.000Z",
+   "name": "カドスト",
+   "group": "グッズ"
+  },
+  {
+   "id": "2132658748489699517",
+   "user": "kadokawastore",
+   "created_at": "2026-12-15T02:07:23.000Z",
+   "name": "カドスト",
+   "group": "グッズ"
+  },
+  {
+   "id": "2132658649743155347",
+   "user": "kadokawastore",
+   "created_at": "2026-12-15T02:06:59.000Z",
+   "name": "カドスト",
+   "group": "グッズ"
+  },
+  {
+   "id": "2132658559339147513",
+   "user": "kadokawastore",
+   "created_at": "2026-12-15T02:06:38.000Z",
+   "name": "カドスト",
+   "group": "グッズ"
+  },
+  {
+   "id": "2132658479311843438",
+   "user": "kadokawastore",
+   "created_at": "2026-12-15T02:06:19.000Z",
+   "name": "カドスト",
+   "group": "グッズ"
+  },
+  {
+   "id": "2132658360155771014",
+   "user": "kadokawastore",
+   "created_at": "2026-12-15T02:05:50.000Z",
+   "name": "カドスト",
+   "group": "グッズ"
+  },
+  {
+   "id": "2132658295811068334",
+   "user": "kadokawastore",
+   "created_at": "2026-12-15T02:05:35.000Z",
+   "name": "カドスト",
+   "group": "グッズ"
+  },
+  {
+   "id": "2132658208263299182",
+   "user": "kadokawastore",
+   "created_at": "2026-12-15T02:05:14.000Z",
+   "name": "カドスト",
+   "group": "グッズ"
+  },
+  {
+   "id": "2132641790993846690",
+   "user": "bungosd_art_ex",
+   "created_at": "2026-12-15T01:00:00.000Z",
+   "name": "ART & DESIGN EXHIBITION",
+   "group": "イベント"
+  },
+  {
+   "id": "2132481187151220850",
+   "user": "bunst_goods",
+   "created_at": "2026-12-14T14:21:49.000Z",
+   "name": "文スト グッズ情報まとめ",
+   "group": "まとめ"
+  },
+  {
+   "id": "2132418043087376719",
+   "user": "bungo_shayokan",
+   "created_at": "2026-12-14T10:10:54.000Z",
+   "name": "斜陽館コラボ",
+   "group": "イベント"
+  },
+  {
+   "id": "2132417510725362031",
+   "user": "bungo_shayokan",
+   "created_at": "2026-12-14T10:08:47.000Z",
+   "name": "斜陽館コラボ",
+   "group": "イベント"
+  },
+  {
+   "id": "2132400213914693683",
+   "user": "bungosd_art_ex",
+   "created_at": "2026-12-14T09:00:03.000Z",
+   "name": "ART & DESIGN EXHIBITION",
+   "group": "イベント"
+  },
+  {
+   "id": "2132388246110060852",
+   "user": "bungo_shayokan",
+   "created_at": "2026-12-14T08:12:30.000Z",
+   "name": "斜陽館コラボ",
+   "group": "イベント"
+  },
+  {
+   "id": "2132385603412967840",
+   "user": "bungo_shayokan",
+   "created_at": "2026-12-14T08:02:00.000Z",
+   "name": "斜陽館コラボ",
+   "group": "イベント"
+  },
+  {
+   "id": "2132385105033244928",
+   "user": "bungo_shayokan",
+   "created_at": "2026-12-14T08:00:01.000Z",
+   "name": "斜陽館コラボ",
+   "group": "イベント"
+  },
+  {
+   "id": "2132385103880040935",
+   "user": "bungosd_anime",
+   "created_at": "2026-12-14T08:00:01.000Z",
+   "name": "アニメ公式",
+   "group": "作品公式"
+  },
+  {
+   "id": "2132385102793768961",
+   "user": "bungosd_anime",
+   "created_at": "2026-12-14T08:00:00.000Z",
+   "name": "アニメ公式",
+   "group": "作品公式"
+  },
+  {
+   "id": "2132309622933623296",
+   "user": "bungosd_ykhm",
+   "created_at": "2026-12-14T03:00:05.000Z",
+   "name": "ヨコハマ降誕祭2026",
+   "group": "イベント"
+  },
+  {
+   "id": "2132279408539136429",
+   "user": "bungosd_art_ex",
+   "created_at": "2026-12-14T01:00:01.000Z",
+   "name": "ART & DESIGN EXHIBITION",
+   "group": "イベント"
+  },
+  {
+   "id": "2132079368512196680",
+   "user": "kadokawastore",
+   "created_at": "2026-12-13T11:45:08.000Z",
+   "name": "カドスト",
+   "group": "グッズ"
+  },
+  {
+   "id": "2132037837793223055",
+   "user": "movic_jp",
+   "created_at": "2026-12-13T09:00:06.000Z",
+   "name": "ムービック",
+   "group": "グッズ"
+  },
+  {
+   "id": "2132037813252321316",
+   "user": "bungosd_art_ex",
+   "created_at": "2026-12-13T09:00:00.000Z",
+   "name": "ART & DESIGN EXHIBITION",
+   "group": "イベント"
+  },
+  {
+   "id": "2132031454054146534",
+   "user": "bunst_goods",
+   "created_at": "2026-12-13T08:34:44.000Z",
+   "name": "文スト グッズ情報まとめ",
+   "group": "まとめ"
+  },
+  {
+   "id": "2132022716962115938",
+   "user": "bungo_shayokan",
+   "created_at": "2026-12-13T08:00:01.000Z",
+   "name": "斜陽館コラボ",
+   "group": "イベント"
+  },
+  {
+   "id": "2131947223420190966",
+   "user": "bungo_shayokan",
+   "created_at": "2026-12-13T03:00:02.000Z",
+   "name": "斜陽館コラボ",
+   "group": "イベント"
+  },
+  {
+   "id": "2131917016202354812",
+   "user": "bungosd_art_ex",
+   "created_at": "2026-12-13T01:00:00.000Z",
+   "name": "ART & DESIGN EXHIBITION",
+   "group": "イベント"
+  },
+  {
+   "id": "2131728276641157588",
+   "user": "bunst_goods",
+   "created_at": "2026-12-12T12:30:01.000Z",
+   "name": "文スト グッズ情報まとめ",
+   "group": "まとめ"
+  },
+  {
+   "id": "2131679257906778600",
+   "user": "kadokawastore",
+   "created_at": "2026-12-12T09:15:14.000Z",
+   "name": "カドスト",
+   "group": "グッズ"
+  },
+  {
+   "id": "2131675434450559026",
+   "user": "bunst_goods",
+   "created_at": "2026-12-12T09:00:02.000Z",
+   "name": "文スト グッズ情報まとめ",
+   "group": "まとめ"
+  },
+  {
+   "id": "2131675428968403060",
+   "user": "bungosd_art_ex",
+   "created_at": "2026-12-12T09:00:01.000Z",
+   "name": "ART & DESIGN EXHIBITION",
+   "group": "イベント"
+  },
+  {
+   "id": "2131668620707344878",
+   "user": "bunst_goods",
+   "created_at": "2026-12-12T08:32:58.000Z",
+   "name": "文スト グッズ情報まとめ",
+   "group": "まとめ"
+  },
+  {
+   "id": "2131660334134108236",
+   "user": "bungo_shayokan",
+   "created_at": "2026-12-12T08:00:02.000Z",
+   "name": "斜陽館コラボ",
+   "group": "イベント"
+  },
+  {
+   "id": "2131612387111497833",
+   "user": "bunst_goods",
+   "created_at": "2026-12-12T04:49:31.000Z",
+   "name": "文スト グッズ情報まとめ",
+   "group": "まとめ"
+  },
+  {
+   "id": "2131602209863524764",
+   "user": "ani_yokohama",
+   "created_at": "2026-12-12T04:09:04.000Z",
+   "name": "アニメイト横浜ビブレ",
+   "group": "ショップ"
+  }
+ ]
 }
