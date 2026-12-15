@@ -13,7 +13,7 @@ from common import (ACCOUNTS_FILE, MAX_QUERY_LEN, POSTS_FILE, STATE_FILE, all_ac
                     api_get, load_json, lookup_users, save_json)
 
 MAX_PAGES_PER_QUERY = 5  # 1回の実行で1クエリあたり最大何ページ読むか（使いすぎ防止）
-FIRST_RUN_DAYS = 3       # 初回は何日前までさかのぼるか
+FIRST_RUN_DAYS = 1       # 前回の続きがわからない時（初回・リスト変更後）は過去24時間だけ読む
 KEEP_DAYS = 90           # サイトに何日分残すか
 
 
