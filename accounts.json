@@ -24,5 +24,18 @@
     {"id": "gokurakuyu_spa", "name": "極楽湯/RAKU SPA", "group": "コラボ"},
     {"id": "SP_collabo", "name": "スイパラ", "group": "コラボ"},
     {"id": "kanabun_PR", "name": "神奈川近代文学館", "group": "コラボ"}
+  ],
+  "extra_tabs": [
+    {
+      "key": "nijisanji",
+      "title": "にじさんじ",
+      "accounts": [
+        {
+          "id": "nijisanji_app",
+          "name": "にじさんじ公式",
+          "group": "にじさんじ公式"
+        }
+      ]
+    }
   ]
 }

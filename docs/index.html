@@ -58,7 +58,14 @@
     display: block; width: 100%; padding: 12px; margin-top: 8px; border-radius: 12px;
     border: 1px solid var(--line); background: var(--card); color: var(--text); font-size: .9rem; cursor: pointer;
   }
+  .more[hidden] { display: none; }
   .empty { text-align: center; color: var(--sub); padding: 48px 0; }
+  .tabs { display: flex; gap: 4px; max-width: 640px; margin: 0 auto; padding: 12px 16px 0; }
+  .tab {
+    flex: 1; padding: 10px; border: none; border-bottom: 3px solid transparent; background: none;
+    color: var(--sub); font-size: .95rem; font-weight: 600; cursor: pointer;
+  }
+  .tab[aria-selected="true"] { color: var(--accent); border-bottom-color: var(--accent); }
   details.disc {
     max-width: 640px; margin: 8px auto 0; padding: 0 16px;
   }
@@ -74,8 +81,12 @@
 </style>
 </head>
 <body>
+<div class="tabs" role="tablist">
+  <button class="tab" role="tab" data-tab="bungosd">文スト</button>
+  <button class="tab" role="tab" data-tab="nijisanji">にじさんじ</button>
+</div>
 <header>
-  <h1>文スト公式情報まとめ</h1>
+  <h1 id="title">文スト公式情報まとめ</h1>
   <div class="meta" id="updated">読み込み中…</div>
   <div class="note">個人用の非公式ページです。投稿の内容はXの元投稿を表示しています。</div>
 </header>
@@ -177,7 +188,13 @@ function acctHtml(e, note) {
     ${e.description ? `<p>${esc(e.description)}</p>` : ""}</div>`;
 }
 
-fetch("candidates.json?" + Date.now())
+const TABS = {
+  bungosd: { title: "文スト公式情報まとめ", file: "posts.json", disc: true },
+  nijisanji: { title: "にじさんじ公式情報まとめ", file: "posts_nijisanji.json", disc: false },
+};
+
+function loadCandidates() {
+ return fetch("candidates.json?" + Date.now())
   .then(r => r.ok ? r.json() : null)
   .then(d => {
     if (!d || (!d.added.length && !d.candidates.length)) return;
@@ -197,9 +214,30 @@ fetch("candidates.json?" + Date.now())
     document.getElementById("disc").hidden = false;
   })
   .catch(() => {});
+}
 
-fetch("posts.json?" + Date.now())
-  .then(r => r.json())
+function showTab(key) {
+  const tab = TABS[key] || TABS.bungosd;
+  key = TABS[key] ? key : "bungosd";
+  document.querySelectorAll(".tab").forEach(b => b.setAttribute("aria-selected", b.dataset.tab === key));
+  document.getElementById("title").textContent = tab.title;
+  document.title = tab.title;
+  document.getElementById("disc").hidden = true;
+  document.getElementById("updated").textContent = "読み込み中…";
+  document.getElementById("list").innerHTML = "";
+  filter = "すべて";
+  if (tab.disc) loadCandidates();
+  loadPosts(tab.file);
+}
+
+document.querySelectorAll(".tab").forEach(b => {
+  b.onclick = () => { location.hash = b.dataset.tab === "bungosd" ? "" : b.dataset.tab; showTab(b.dataset.tab); };
+});
+window.addEventListener("hashchange", () => showTab(location.hash.slice(1)));
+
+function loadPosts(file) {
+ return fetch(file + "?" + Date.now())
+  .then(r => r.ok ? r.json() : { posts: [], updated_at: null })
   .then(data => {
     all = data.posts || [];
     document.getElementById("updated").textContent = data.updated_at
@@ -211,6 +249,9 @@ fetch("posts.json?" + Date.now())
   .catch(() => {
     document.getElementById("updated").textContent = "データを読み込めませんでした";
   });
+}
+
+showTab(location.hash.slice(1));
 </script>
 <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"
   onload="twttr.widgets.load(document.getElementById('list'))"></script>

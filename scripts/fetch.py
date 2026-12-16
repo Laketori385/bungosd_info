@@ -69,20 +69,13 @@ def search(query, since_id, token):
     return posts, newest_id
 
 
-def main():
-    token = os.environ.get("X_BEARER_TOKEN")
-    if not token:
-        sys.exit("X_BEARER_TOKEN が設定されていません（GitHubのSecretsを確認してください）")
-
-    accounts = load_json(ACCOUNTS_FILE, None)
-    info = {a["id"].lower(): a for a in all_accounts(accounts)}
-    state = load_json(STATE_FILE, {})
-    state.setdefault("since", {})
+def collect(queries, info, posts_file, state, token):
+    """クエリを順に検索して、結果を posts_file に追記する。"""
     users = state.setdefault("users", {})  # author_id → ユーザー名（一度調べたら覚えておく）
-    site = load_json(POSTS_FILE, {"updated_at": None, "posts": []})
+    site = load_json(posts_file, {"updated_at": None, "posts": []})
 
     found_all = []
-    for q in build_queries(accounts):
+    for q in queries:
         since_id = state["since"].get(q)
         try:
             found, newest = search(q, since_id, token)
@@ -124,10 +117,30 @@ def main():
     ]
     site["posts"].sort(key=lambda p: p["created_at"], reverse=True)
     site["updated_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    save_json(posts_file, site)
+    print(f"{posts_file.name}: 新しい投稿 {added}件を追加しました（合計 {len(site['posts'])}件）")
 
-    save_json(POSTS_FILE, site)
+
+def main():
+    token = os.environ.get("X_BEARER_TOKEN")
+    if not token:
+        sys.exit("X_BEARER_TOKEN が設定されていません（GitHubのSecretsを確認してください）")
+
+    accounts = load_json(ACCOUNTS_FILE, None)
+    state = load_json(STATE_FILE, {})
+    state.setdefault("since", {})
+
+    # 文スト（メインのタブ）
+    info = {a["id"].lower(): a for a in all_accounts(accounts)}
+    collect(build_queries(accounts), info, POSTS_FILE, state, token)
+
+    # ほかのタブ（にじさんじなど）：リストのアカウントの投稿を全部
+    for tab in accounts.get("extra_tabs", []):
+        tab_accounts = {"keywords": [], "dedicated": tab["accounts"], "keyword_filtered": []}
+        info = {a["id"].lower(): a for a in tab["accounts"]}
+        collect(build_queries(tab_accounts), info, POSTS_FILE.parent / f"posts_{tab['key']}.json", state, token)
+
     save_json(STATE_FILE, state)
-    print(f"新しい投稿 {added}件を追加しました（合計 {len(site['posts'])}件）")
 
 
 if __name__ == "__main__":

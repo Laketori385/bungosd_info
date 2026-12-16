@@ -66,7 +66,8 @@ def save_accounts(accounts):
     for key in ("dedicated", "keyword_filtered"):
         out.append(f'  "{key}": [')
         out.append(",\n".join(line(a) for a in accounts[key]))
-        out.append("  ]" + ("," if key == "dedicated" else ""))
+        out.append("  ],")
+    out.append('  "extra_tabs": ' + json.dumps(accounts.get("extra_tabs", []), ensure_ascii=False, indent=2).replace("\n", "\n  "))
     out.append("}")
     ACCOUNTS_FILE.write_text("\n".join(out) + "\n", encoding="utf-8")
 
