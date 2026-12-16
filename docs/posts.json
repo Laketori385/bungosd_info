@@ -1,6 +1,97 @@
 {
- "updated_at": "2026-12-15T23:28:43Z",
+ "updated_at": "2026-12-16T22:44:38Z",
  "posts": [
+  {
+   "id": "2133138328660885748",
+   "user": "bunst_goods",
+   "created_at": "2026-12-16T09:53:04.000Z",
+   "name": "文スト グッズ情報まとめ",
+   "group": "まとめ"
+  },
+  {
+   "id": "2133124980640784554",
+   "user": "bungosd_art_ex",
+   "created_at": "2026-12-16T09:00:01.000Z",
+   "name": "ART & DESIGN EXHIBITION",
+   "group": "イベント"
+  },
+  {
+   "id": "2133118717500572086",
+   "user": "bungosd_anime",
+   "created_at": "2026-12-16T08:35:08.000Z",
+   "name": "アニメ公式",
+   "group": "作品公式"
+  },
+  {
+   "id": "2133110901435724168",
+   "user": "animateinfo",
+   "created_at": "2026-12-16T08:04:04.000Z",
+   "name": "アニメイト",
+   "group": "ショップ"
+  },
+  {
+   "id": "2133110127599460472",
+   "user": "bungosd_anime",
+   "created_at": "2026-12-16T08:01:00.000Z",
+   "name": "アニメ公式",
+   "group": "作品公式"
+  },
+  {
+   "id": "2133109875320430918",
+   "user": "bungo_shayokan",
+   "created_at": "2026-12-16T08:00:00.000Z",
+   "name": "斜陽館コラボ",
+   "group": "イベント"
+  },
+  {
+   "id": "2133087067383148905",
+   "user": "bunst_goods",
+   "created_at": "2026-12-16T06:29:22.000Z",
+   "name": "文スト グッズ情報まとめ",
+   "group": "まとめ"
+  },
+  {
+   "id": "2133079852828008763",
+   "user": "kadokawastore",
+   "created_at": "2026-12-16T06:00:42.000Z",
+   "name": "カドスト",
+   "group": "グッズ"
+  },
+  {
+   "id": "2133079707088535814",
+   "user": "movic_jp",
+   "created_at": "2026-12-16T06:00:07.000Z",
+   "name": "ムービック",
+   "group": "グッズ"
+  },
+  {
+   "id": "2133041931668377722",
+   "user": "bungosd_anime",
+   "created_at": "2026-12-16T03:30:01.000Z",
+   "name": "アニメ公式",
+   "group": "作品公式"
+  },
+  {
+   "id": "2133034405673283740",
+   "user": "bungosd_anime",
+   "created_at": "2026-12-16T03:00:06.000Z",
+   "name": "アニメ公式",
+   "group": "作品公式"
+  },
+  {
+   "id": "2133034403940942049",
+   "user": "bungosd_anime",
+   "created_at": "2026-12-16T03:00:06.000Z",
+   "name": "アニメ公式",
+   "group": "作品公式"
+  },
+  {
+   "id": "2133004179853770764",
+   "user": "bungosd_art_ex",
+   "created_at": "2026-12-16T01:00:00.000Z",
+   "name": "ART & DESIGN EXHIBITION",
+   "group": "イベント"
+  },
   {
    "id": "2132762607497134148",
    "user": "bungosd_art_ex",

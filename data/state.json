@@ -2,14 +2,19 @@
  "since": {
   "(from:bunst_goods OR from:bungosd_anime OR from:bunst_gakuen OR from:bungosd_art_ex OR from:bungosd_ykhm OR from:bungo_shayokan) -is:retweet": "2132672012459905282",
   "(from:YA_henshubu OR from:kadokawastore OR from:chugaionline OR from:AMNIBUS OR from:movic_jp OR from:GKMarketinginfo OR from:animateinfo OR from:ani_yokohama OR from:bn_crossstore_y OR from:tobuzoo_info OR from:gokurakuyu_spa OR from:SP_collabo OR from:kanabun_PR) (文スト OR 文豪ストレイドッグス OR #bungosd OR #文スト) -is:retweet": "2132659020108583150",
-  "(from:bunst_goods OR from:bungosd_anime OR from:bungosd_art_ex OR from:bungosd_ykhm OR from:bungo_shayokan) -is:retweet": "2132762607497134148",
-  "(from:YA_henshubu OR from:kadokawastore OR from:chugaionline OR from:AMNIBUS OR from:movic_jp OR from:marimo_craft OR from:marimocraft_eve OR from:GKMarketinginfo OR from:animateinfo OR from:ani_yokohama OR from:bn_crossstore_y OR from:tobuzoo_info OR from:gokurakuyu_spa OR from:SP_collabo OR from:kanabun_PR) #bungosd -is:retweet": "2132672001219448841"
+  "(from:bunst_goods OR from:bungosd_anime OR from:bungosd_art_ex OR from:bungosd_ykhm OR from:bungo_shayokan) -is:retweet": "2133138328660885748",
+  "(from:YA_henshubu OR from:kadokawastore OR from:chugaionline OR from:AMNIBUS OR from:movic_jp OR from:marimo_craft OR from:marimocraft_eve OR from:GKMarketinginfo OR from:animateinfo OR from:ani_yokohama OR from:bn_crossstore_y OR from:tobuzoo_info OR from:gokurakuyu_spa OR from:SP_collabo OR from:kanabun_PR) #bungosd -is:retweet": "2133110901435724168",
+  "(from:nijisanji_app) -is:retweet": "2133170607537967370"
  },
  "users": {
   "3979375754": "bungosd_anime",
   "3221057196": "bunst_goods",
   "2052231033165426689": "bungosd_art_ex",
   "2578128852": "kadokawastore",
-  "903191482693066752": "marimocraft_eve"
+  "903191482693066752": "marimocraft_eve",
+  "115015914": "movic_jp",
+  "106343759": "animateinfo",
+  "2123644830836473856": "bungo_shayokan",
+  "950967576980422657": "nijisanji_app"
  }
 }
