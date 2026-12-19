@@ -23,7 +23,9 @@
     {"id": "tobuzoo_info", "name": "東武動物公園", "group": "コラボ"},
     {"id": "gokurakuyu_spa", "name": "極楽湯/RAKU SPA", "group": "コラボ"},
     {"id": "SP_collabo", "name": "スイパラ", "group": "コラボ"},
-    {"id": "kanabun_PR", "name": "神奈川近代文学館", "group": "コラボ"}
+    {"id": "kanabun_PR", "name": "神奈川近代文学館", "group": "コラボ"},
+    {"id": "animatetimes", "name": "アニメイトタイムズ公式", "group": "自動追加"},
+    {"id": "mayla_classic", "name": "MAYLA", "group": "自動追加"}
   ],
   "extra_tabs": [
     {
