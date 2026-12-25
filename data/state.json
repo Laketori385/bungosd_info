@@ -2,10 +2,10 @@
  "since": {
   "(from:bunst_goods OR from:bungosd_anime OR from:bunst_gakuen OR from:bungosd_art_ex OR from:bungosd_ykhm OR from:bungo_shayokan) -is:retweet": "2132672012459905282",
   "(from:YA_henshubu OR from:kadokawastore OR from:chugaionline OR from:AMNIBUS OR from:movic_jp OR from:GKMarketinginfo OR from:animateinfo OR from:ani_yokohama OR from:bn_crossstore_y OR from:tobuzoo_info OR from:gokurakuyu_spa OR from:SP_collabo OR from:kanabun_PR) (文スト OR 文豪ストレイドッグス OR #bungosd OR #文スト) -is:retweet": "2132659020108583150",
-  "(from:bunst_goods OR from:bungosd_anime OR from:bungosd_art_ex OR from:bungosd_ykhm OR from:bungo_shayokan) -is:retweet": "2136112757703651648",
+  "(from:bunst_goods OR from:bungosd_anime OR from:bungosd_art_ex OR from:bungosd_ykhm OR from:bungo_shayokan) -is:retweet": "2136441668962549785",
   "(from:YA_henshubu OR from:kadokawastore OR from:chugaionline OR from:AMNIBUS OR from:movic_jp OR from:marimo_craft OR from:marimocraft_eve OR from:GKMarketinginfo OR from:animateinfo OR from:ani_yokohama OR from:bn_crossstore_y OR from:tobuzoo_info OR from:gokurakuyu_spa OR from:SP_collabo OR from:kanabun_PR) #bungosd -is:retweet": "2133854297142051301",
-  "(from:nijisanji_app) -is:retweet": "2136074679995822187",
-  "(from:YA_henshubu OR from:kadokawastore OR from:chugaionline OR from:AMNIBUS OR from:movic_jp OR from:marimo_craft OR from:marimocraft_eve OR from:GKMarketinginfo OR from:animateinfo OR from:ani_yokohama OR from:bn_crossstore_y OR from:tobuzoo_info OR from:gokurakuyu_spa OR from:SP_collabo OR from:kanabun_PR OR from:animatetimes OR from:mayla_classic) #bungosd -is:retweet": "2136069381746774353"
+  "(from:nijisanji_app) -is:retweet": "2136473342739964302",
+  "(from:YA_henshubu OR from:kadokawastore OR from:chugaionline OR from:AMNIBUS OR from:movic_jp OR from:marimo_craft OR from:marimocraft_eve OR from:GKMarketinginfo OR from:animateinfo OR from:ani_yokohama OR from:bn_crossstore_y OR from:tobuzoo_info OR from:gokurakuyu_spa OR from:SP_collabo OR from:kanabun_PR OR from:animatetimes OR from:mayla_classic) #bungosd -is:retweet": "2136374901447487774"
  },
  "users": {
   "3979375754": "bungosd_anime",
