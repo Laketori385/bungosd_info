@@ -25,7 +25,8 @@
     {"id": "SP_collabo", "name": "スイパラ", "group": "コラボ"},
     {"id": "kanabun_PR", "name": "神奈川近代文学館", "group": "コラボ"},
     {"id": "animatetimes", "name": "アニメイトタイムズ公式", "group": "自動追加"},
-    {"id": "mayla_classic", "name": "MAYLA", "group": "自動追加"}
+    {"id": "mayla_classic", "name": "MAYLA", "group": "自動追加"},
+    {"id": "marui_kansai_a", "name": "SUKI PLACE 関西", "group": "自動追加"}
   ],
   "extra_tabs": [
     {
