@@ -38,6 +38,17 @@
           "name": "にじさんじ公式",
           "group": "にじさんじ公式"
         }
+      ],
+      "keywords": [
+        "にじさんじ",
+        "#にじさんじ"
+      ],
+      "keyword_filtered": [
+        {
+          "id": "Anime_ABEMA",
+          "name": "ABEMAアニメ",
+          "group": "ABEMA"
+        }
       ]
     }
   ]

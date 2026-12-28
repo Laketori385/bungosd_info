@@ -134,10 +134,14 @@ def main():
     info = {a["id"].lower(): a for a in all_accounts(accounts)}
     collect(build_queries(accounts), info, POSTS_FILE, state, token)
 
-    # ほかのタブ（にじさんじなど）：リストのアカウントの投稿を全部
+    # ほかのタブ（にじさんじなど）
     for tab in accounts.get("extra_tabs", []):
-        tab_accounts = {"keywords": [], "dedicated": tab["accounts"], "keyword_filtered": []}
-        info = {a["id"].lower(): a for a in tab["accounts"]}
+        tab_accounts = {
+            "keywords": tab.get("keywords", []),
+            "dedicated": tab["accounts"],                       # 投稿を全部
+            "keyword_filtered": tab.get("keyword_filtered", []),  # キーワードを含む投稿だけ
+        }
+        info = {a["id"].lower(): a for a in tab["accounts"] + tab_accounts["keyword_filtered"]}
         collect(build_queries(tab_accounts), info, POSTS_FILE.parent / f"posts_{tab['key']}.json", state, token)
 
     save_json(STATE_FILE, state)
